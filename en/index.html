@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rhavia: Workout &amp; Nutrition</title>
+<meta name="description" content="Strength, cardio and nutrition in one app. No ads, no account, your data stays on your phone.">
+<meta name="theme-color" content="#0B1120">
+<link rel="icon" href="../img/icon.png">
+<link rel="canonical" href="https://rhavia-app.github.io/en/">
+<link rel="alternate" hreflang="de" href="https://rhavia-app.github.io/">
+<link rel="alternate" hreflang="en" href="https://rhavia-app.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://rhavia-app.github.io/en/">
+<meta property="og:title" content="Rhavia: Workout &amp; Nutrition">
+<meta property="og:description" content="Strength, cardio and nutrition in one app. No ads, no account, your data stays on your phone.">
+<meta property="og:image" content="https://rhavia-app.github.io/img/hex.webp">
+<style>
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:500;font-display:swap;src:url(../fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(../fonts/barlow-condensed-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(../fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:800;font-display:swap;src:url(../fonts/barlow-condensed-latin-800-normal.woff2) format('woff2')}
+:root{color-scheme:dark}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0B1120;font-family:Inter,system-ui,sans-serif;color:#E8ECF2}
+a{color:#3CC8D8}a:hover{color:#9EEAF3}
+a:focus-visible,summary:focus-visible{outline:2px solid #7097FF;outline-offset:3px;border-radius:6px}
+.bg{background:radial-gradient(1200px 700px at 15% 0%,rgba(112,151,255,.18),transparent 60%),radial-gradient(900px 600px at 90% 30%,rgba(185,226,90,.08),transparent 60%),#0B1120;min-height:100vh}
+.wm{font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:.06em}.wm b{color:#7097FF;font-weight:800}
+.back{display:inline-flex;align-items:center;gap:8px;color:#C9D1DC;text-decoration:none;font-size:15px;border:1.5px solid #3A4458;border-radius:12px;padding:10px 16px;min-height:44px;box-sizing:border-box}
+.back:hover{color:#fff;border-color:#7097FF}
+.legal{max-width:760px;margin:0 auto;padding:24px 24px 0}
+.legal .card{background:#121826;border:1px solid #222C3E;border-radius:20px;padding:32px 28px}
+.legal h1{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(36px,6vw,48px);line-height:1;margin:0 0 8px}
+.legal h2{font-size:19px;margin:32px 0 8px;color:#7097FF}
+.legal h3{font-size:16px;margin:20px 0 6px}
+.legal p,.legal li{color:#C9D1DC;line-height:1.65;font-size:16px}
+.legal .muted{color:#96A1B1;font-size:14px}
+.legal hr{border:0;border-top:1px solid #29303B;margin:40px 0}
+.legal .lang{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 24px;font-size:15px}
+@media (max-width:520px){.legal .card{padding:24px 18px}}
+header.top{position:sticky;top:0;z-index:50;background:rgba(11,17,32,.72);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+header.top.sc{border-bottom-color:#1E2738;background:rgba(11,17,32,.88)}
+.hin{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;box-sizing:border-box}
+.nav{display:flex;align-items:center;gap:6px;font-size:15px}
+.nav .nl{color:#C9D1DC;text-decoration:none;padding:10px 12px;border-radius:10px;position:relative}
+.nav .nl:hover{color:#fff;background:rgba(255,255,255,.04)}
+.nav .nl.on{color:#fff}.nav .nl.on::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;background:#7097FF}
+.nav .cta{margin-left:10px;background:#7097FF;color:#0B1120;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:12px}
+.nav .cta:hover{background:#8eaeff;color:#0B1120}
+.mb{display:none;width:44px;height:44px;border:1.5px solid #3A4458;border-radius:12px;background:none;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
+.mb span{display:block;width:18px;height:2px;border-radius:2px;background:#E8ECF2;transition:transform .25s,opacity .2s}
+.mb[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.mb[aria-expanded=true] span:nth-child(2){opacity:0}
+.mb[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+[id]{scroll-margin-top:84px}
+@media (max-width:760px){
+ .mb{display:flex}
+ .nav{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:2px;padding:8px 16px 16px;background:#0B1120;border-bottom:1px solid #1E2738;box-shadow:0 20px 40px rgba(0,0,0,.5);transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+ .nav.open{transform:none;opacity:1;visibility:visible}
+ .nav .nl{padding:14px 12px;font-size:17px}.nav .nl.on::after{left:0;right:auto;top:14px;bottom:14px;width:3px;height:auto}
+ .nav .cta{margin:8px 0 0;text-align:center;padding:14px}
+}
+.lsw{display:inline-flex;margin-left:8px;border:1.5px solid #3A4458;border-radius:10px;overflow:hidden}.lsw a{color:#96A1B1;text-decoration:none;font-size:13px;font-weight:700;padding:8px 10px;letter-spacing:.04em}.lsw a[aria-current]{color:#0B1120;background:#C9D1DC}.lsw a:hover{color:#fff}.lsw a[aria-current]:hover{color:#0B1120}
+@media (max-width:760px){.lsw{align-self:center;margin:10px 0 0}.lsw a{padding:10px 16px;font-size:14px}}
+img.hexart{-webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent);mask-image:radial-gradient(closest-side,#000 82%,transparent)}
+</style>
+</head>
+<body>
+<div class="bg">
+<style>
+:root{--k:#7097FF;--c:#3CC8D8;--n:#B9E25A;--g:#E8B84A;--ink:#E8ECF2;--ink2:#C9D1DC;--mut:#96A1B1;--line:#1E2738;--card:#121826;--cl:#222C3E}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.bc{font-family:'Barlow Condensed',sans-serif;font-weight:800}
+.h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(40px,5vw,58px);line-height:1;margin:0}
+.lbl{margin:0 0 12px;font-weight:700;font-size:16px}
+.txt{font-size:17px;line-height:1.65;color:var(--ink2);margin:0}
+.ul{margin:0;padding-left:20px;font-size:16px;line-height:1.9;color:var(--ink2)}
+
+/* Kopf: das Sechseck setzt sich zusammen */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;grid-template-areas:"h x" "d x" "l x";grid-template-rows:auto auto 1fr;column-gap:40px;row-gap:0;align-items:start;padding:40px 24px 88px;max-width:1180px;margin:0 auto;position:relative}
+.hero::before{content:"";position:absolute;inset:-40px 0 0;background:radial-gradient(620px 460px at 74% 42%,rgba(112,151,255,.16),transparent 70%);pointer-events:none}
+.hero h1{grid-area:h;align-self:end;margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(56px,8vw,98px);line-height:.95}
+.hero h1 span{display:block}
+.hero .w1{color:var(--k)}.hero .w2{color:var(--c)}.hero .w3{color:var(--n)}
+.hero .dl{grid-area:d}.hero .hexf{grid-area:x;align-self:center}
+.hero .lead{grid-area:l;margin:24px 0 0;font-size:19px;line-height:1.6;color:var(--ink2);max-width:520px}
+.hero .note{margin:16px 0 0;font-size:14px;color:var(--mut)}
+#download{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+#download img{height:52px;width:auto;display:block}
+.hex{position:relative;width:100%;max-width:460px;aspect-ratio:800/856;margin:0 auto}
+.hex .p{position:absolute;inset:0;background:url(../img/hex.webp) center/100% 100%}
+.hex .pt{clip-path:polygon(50% 2.13%,93.87% 25.36%,49.97% 51.31%,6.04% 25.37%)}
+.hex .pl{clip-path:polygon(6.04% 25.37%,49.97% 51.31%,49.98% 98.33%,6.05% 74.96%)}
+.hex .pr{clip-path:polygon(93.87% 25.36%,93.93% 74.96%,49.98% 98.33%,49.97% 51.31%)}
+.hex .gl{position:absolute;inset:0;clip-path:polygon(50% 2.13%,93.87% 25.36%,93.93% 74.96%,49.98% 98.33%,6.05% 74.96%,6.04% 25.37%);background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.32) 50%,transparent 65%) -200% 0/300% 100% no-repeat;opacity:0;mix-blend-mode:screen;pointer-events:none}
+.js .hero .p,.js .hero h1 span,.js .hero .rest{opacity:0}
+.js .hero h1 span{transform:translateY(18px);filter:blur(6px)}
+.js .hero .rest{transform:translateY(10px)}
+.go .pt{animation:inT .65s .2s cubic-bezier(.2,.9,.3,1.15) forwards,lit .9s .7s ease-out}
+.go .pl{animation:inL .65s .95s cubic-bezier(.2,.9,.3,1.15) forwards,lit .9s 1.45s ease-out}
+.go .pr{animation:inR .65s 1.7s cubic-bezier(.2,.9,.3,1.15) forwards,lit .9s 2.2s ease-out}
+.go h1 .w1{animation:word .55s .3s forwards}.go h1 .w2{animation:word .55s 1.05s forwards}.go h1 .w3{animation:word .55s 1.8s forwards}.go h1 .w4{animation:word .6s 2.55s forwards}
+.go .gl{animation:glint 1.1s 2.55s ease-out forwards}
+.go .rest{animation:rest .6s 2.9s forwards}
+.go .hexf{animation:float 7s 3.6s ease-in-out infinite}
+@keyframes inT{from{opacity:0;transform:translateY(-38%) scale(.9)}to{opacity:1;transform:none}}
+@keyframes inL{from{opacity:0;transform:translate(-30%,18%) scale(.9)}to{opacity:1;transform:none}}
+@keyframes inR{from{opacity:0;transform:translate(30%,18%) scale(.9)}to{opacity:1;transform:none}}
+@keyframes word{to{opacity:1;transform:none;filter:none}}
+@keyframes lit{0%{filter:brightness(1.55) saturate(1.2)}100%{filter:none}}
+@keyframes glint{0%{opacity:1;background-position:-200% 0}100%{opacity:1;background-position:200% 0}}
+@keyframes rest{to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* Versprechen */
+.band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(14,17,22,.6)}
+.band .wrap{padding-top:28px;padding-bottom:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.band b{display:block;font-size:17px}.band span{font-size:14px;color:var(--mut)}
+
+/* Das Handy bleibt stehen */
+.story{position:relative;height:330vh;scroll-margin-top:72px}
+.st{position:sticky;top:72px;height:calc(100vh - 72px);height:calc(100svh - 72px);display:grid;grid-template-columns:1fr auto;align-items:center;gap:56px;max-width:1180px;margin:0 auto;padding:0 24px}
+.st::before{content:"";position:absolute;inset:0;background:radial-gradient(560px 460px at 72% 50%,var(--amb),transparent 70%);transition:background .6s;pointer-events:none;z-index:-1}
+.steps{position:relative;min-height:340px}
+.step{position:absolute;inset:0;opacity:0;transform:translateY(24px);transition:opacity .45s,transform .45s;pointer-events:none}
+.step.on{opacity:1;transform:none;pointer-events:auto}
+.step .h2{margin-bottom:16px}.step .txt{max-width:460px;margin-bottom:16px}
+.phone{position:relative;width:min(340px,calc((100svh - 140px) * 780 / 1688));aspect-ratio:780/1688;border-radius:44px;padding:10px;background:#05070d;box-shadow:0 0 0 1.5px #2A3346,0 40px 80px rgba(0,0,0,.6),0 0 80px var(--amb)}
+.phone .sc{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#0B1120}
+.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.03);transition:opacity .5s,transform .6s}
+.phone img.on{opacity:1;transform:none}
+.dots{position:absolute;left:24px;bottom:40px;display:flex;gap:8px}
+.dots button{all:unset;cursor:pointer;padding:12px 0}
+.dots button:focus-visible i{outline:2px solid var(--k);outline-offset:3px}
+.dots i{display:block;width:36px;height:5px;border-radius:3px;background:#2A3346;transition:background .4s}
+.dots i.on{background:var(--dc)}
+.nojs .step{position:static;opacity:1;transform:none;margin-bottom:48px}.nojs .story{height:auto}.nojs .st{position:static;height:auto;padding:80px 24px}
+
+.tabs{display:none}
+/* Nur in Rhavia */
+.uniq{padding-top:120px;display:flex;flex-direction:column;gap:40px}
+.ath{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:40px;background:var(--card);border:1px solid var(--cl);border-radius:28px;padding:40px;position:relative;overflow:hidden}
+.ath::before{content:"";position:absolute;inset:0;background:radial-gradient(520px 460px at 75% 50%,rgba(232,184,74,.12),transparent 70%);pointer-events:none}
+.fan{position:relative;height:560px;perspective:1200px}
+.ac{position:absolute;left:50%;top:50%;width:280px;aspect-ratio:720/1286;margin:-250px 0 0 -140px;border-radius:16px;overflow:hidden;background:transparent center/100% 100% no-repeat;box-shadow:0 30px 60px rgba(0,0,0,.55);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.ac.c1{background-image:url(../img/card_swim.webp)}
+.ac.c2{background-image:url(../img/card_run.webp)}
+.ac.c3{background-image:url(../img/card_str.webp)}
+.ac.leg{background-image:url(../img/card_leg.webp);box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 40px rgba(167,123,255,.25);z-index:3;transition:transform .15s}
+@property --ang{syntax:'<angle>';inherits:true;initial-value:0deg}
+.ac .sh{position:absolute;inset:0;background:radial-gradient(240px 200px at var(--mx,50%) var(--my,30%),rgba(255,255,255,.22),transparent 60%);mix-blend-mode:overlay;pointer-events:none}
+@keyframes spin{to{--ang:360deg}}
+.fan:not(.open) .ac:not(.leg){transform:none!important}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.figs figure{margin:0;background:var(--card);border:1px solid var(--cl);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.figs img{width:100%;aspect-ratio:720/1000;object-fit:cover;display:block}
+.figs figcaption{padding:20px;display:flex;flex-direction:column;gap:8px}
+.figs b{font-size:19px}.figs span{font-size:15px;line-height:1.55;color:var(--mut)}
+
+/* Premium, Fragen */
+.sec[id]{scroll-margin-top:-24px}
+.sec{padding-top:120px;display:flex;flex-direction:column;gap:32px}
+.pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.pc{background:var(--card);border:1px solid var(--cl);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.pc.pm{background:linear-gradient(180deg,rgba(232,184,74,.12),var(--card) 45%);border:1.5px solid var(--g)}
+.faq{max-width:820px}
+.faq details{background:var(--card);border:1px solid var(--cl);border-radius:16px;padding:18px 22px}
+.faq summary{font-size:17px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:10px;height:10px;border-right:2px solid var(--k);border-bottom:2px solid var(--k);transform:rotate(45deg);margin-top:4px;flex:none;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(225deg);margin-top:9px}
+.faq .a{margin:12px 0 0;font-size:16px;line-height:1.6;color:var(--ink2)}
+
+@media (max-width:860px){
+ .hero{grid-template-columns:1fr;grid-template-areas:"h" "x" "d" "l";grid-template-rows:none;padding:16px 24px 64px}
+ .hero .hexf{margin-top:28px}.hero .hex{max-width:340px}
+ .hero #download{justify-content:center}.hero .note{text-align:center}
+ .story{height:auto;padding:72px 0 24px}
+ .st{position:relative;top:0;height:auto;grid-template-columns:1fr;justify-items:center;gap:24px;padding:0 24px}
+ .st::before{inset:-40px 0}
+ .tabs{display:grid;grid-template-columns:repeat(3,1fr);position:relative;width:100%;border:1.5px solid #2A3346;border-radius:14px;padding:4px;gap:4px}
+ .tabs button{all:unset;cursor:pointer;text-align:center;padding:10px 4px;font-weight:600;font-size:15px;color:var(--mut);border-radius:10px;position:relative;z-index:1;transition:color .3s}
+ .tabs button[aria-selected=true]{color:var(--tc)}
+ .tabs button:focus-visible{outline:2px solid var(--k)}
+ .tbar{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 16px)/3);border-radius:10px;background:rgba(255,255,255,.06);box-shadow:inset 0 -2px 0 var(--dc);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+ .steps{display:grid;width:100%;min-height:0}
+ .step{position:relative;inset:auto;grid-area:1/1;transform:translateX(24px)}
+ .step.on{transform:none}
+ .step .lbl{display:none}
+ .step .h2{font-size:36px;margin-bottom:10px}.step .txt{font-size:16px;margin-bottom:0}.step .ul{display:none}
+ .phone{width:min(260px,64vw);border-radius:36px;padding:8px;touch-action:pan-y}.phone .sc{border-radius:29px}
+ .dots{display:none}
+ .ath{grid-template-columns:1fr;padding:28px 20px}.fan{height:520px}.ac{width:230px;margin:-205px 0 0 -115px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+</style>
+
+<header class="top">
+<div class="hin">
+<a href="#top" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#E8ECF2"><img src="../img/icon.png" alt="" width="40" height="40" style="width:40px;height:40px;border-radius:10px"><span class="wm" style="font-size:28px"><b>RHA</b>VIA</span></a>
+<nav id="nav" class="nav" aria-label="Main menu">
+<a class="nl" href="#funktionen">Features</a>
+<a class="nl" href="#einzig">Athlete card</a>
+<a class="nl" href="#premium">Premium</a>
+<a class="nl" href="#faq">Questions</a>
+<a class="cta" href="#download">Get the app</a>
+<span class="lsw" role="group" aria-label="Language"><a href="../" hreflang="de" lang="de" data-l="de">DE</a><a href="./" hreflang="en" lang="en" aria-current="true" data-l="en">EN</a></span>
+</nav>
+<button class="mb" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+</div>
+</header>
+
+<section id="top" class="hero" aria-label="Rhavia">
+<h1><span class="w1">Lift.</span><span class="w2">Cardio.</span><span class="w3">Nutrition.</span><span class="w4">One app.</span></h1>
+<div class="hexf"><div class="hex" role="img" aria-label="Hexagon in three parts: a barbell for strength, running shoes by a river for cardio, a plate with salmon for nutrition"><div class="p pt"></div><div class="p pl"></div><div class="p pr"></div><div class="gl"></div></div></div>
+<div class="dl rest">
+<div id="download">
+<a href="https://play.google.com/store/apps/details?id=app.rhavia"><img src="../img/badge-google-play-en.svg" alt="Get it on Google Play" width="176" height="52"></a>
+<span style="display:flex;align-items:center;gap:12px;text-decoration:none;padding:12px 20px;border-radius:14px;min-height:44px;box-sizing:border-box;height:52px;color:#96A1B1;border:1.5px dashed #3A4458"><span style="display:flex;flex-direction:column;line-height:1.15"><small style="font-size:11px">Coming to</small><b style="font-size:17px;color:#C9D1DC">iPhone</b></span></span>
+</div>
+<p class="note">Free. Premium with a 14-day trial.</p>
+</div>
+<p class="lead rest">Rhavia plans your training week, tells you when to add weight, guides you through runs, rides and laps, and matches your food to your training. No ads, no account.</p>
+</section>
+
+<section class="band" aria-label="Promises">
+<div class="wrap">
+<div><b>No ads. Ever.</b><span>Not in the free version either.</span></div>
+<div><b>No account needed</b><span>Your data stays on your phone.</span></div>
+<div><b>Health Connect</b><span>Steps, sleep, heart rate and weight from your watch.</span></div>
+<div><b>English and German</b><span>kg or lb, km or miles.</span></div>
+</div>
+</section>
+
+<section id="funktionen" class="story" aria-label="Features">
+<div class="st">
+<div class="tabs" role="tablist" aria-label="Areas"><button role="tab" aria-selected="true" data-i="0" style="--tc:var(--k)">Strength</button><button role="tab" aria-selected="false" data-i="1" style="--tc:var(--c)">Cardio</button><button role="tab" aria-selected="false" data-i="2" style="--tc:var(--n)">Nutrition</button><i class="tbar"></i></div>
+<div class="steps">
+<article class="step on" data-c="112,151,255">
+<p class="lbl" style="color:var(--k)">Strength</p>
+<h2 class="h2">Knows when to add weight</h2>
+<p class="txt">A recommendation for every set, based on your last sessions. Rhavia plans your week around your goal, experience and equipment, or you follow a known program like 5/3/1, GZCLP or StrongLifts.</p>
+<ul class="ul"><li>Every exercise with pictures and steps</li><li>Strength and cardio in one weekly plan</li><li>Calisthenics progressions up to the handstand and front lever</li></ul>
+</article>
+<article class="step" data-c="60,200,216">
+<p class="lbl" style="color:var(--c)">Cardio</p>
+<h2 class="h2">Every run, every ride, every lap</h2>
+<p class="txt">Running, cycling, swimming, hiking and more, with GPS, heart rate and weather. Programs from your first 5 km to the marathon, for cycling, swimming and triathlon.</p>
+<ul class="ul"><li>Saved routes with your best time</li><li>Heart-rate zones with a chest strap or watch</li><li>Guided intervals, section by section</li></ul>
+</article>
+<article class="step" data-c="185,226,90">
+<p class="lbl" style="color:var(--n)">Nutrition</p>
+<h2 class="h2">Plan your meals. The list writes itself.</h2>
+<p class="txt">Calories and protein to match every training day. Put dishes into your week plan and the ingredients land on the shopping list. The Rhavia camera reads barcodes and nutrition labels.</p>
+<ul class="ul"><li>More than 500 foods with checked nutrition values</li><li>Cookbook with cooking mode and timers</li><li>Intermittent and religious fasting</li></ul>
+</article>
+</div>
+<div class="phone"><div class="sc">
+<img class="on" src="../img/scr_kraft.webp" alt="Live workout: bench press with weight recommendation and sets">
+<img src="../img/scr_ausdauer.webp" alt="History with a run: 11 km, heart rate, elevation and weather" loading="lazy">
+<img src="../img/scr_ernaehrung.webp" alt="Diary with daily balance, macros and fibre" loading="lazy">
+</div></div>
+<div class="dots"><button aria-label="Strength"><i class="on"></i></button><button aria-label="Cardio"><i></i></button><button aria-label="Nutrition"><i></i></button></div>
+</div>
+</section>
+
+<main class="wrap">
+
+<section class="uniq" id="einzig-s" aria-labelledby="einzig">
+<div style="max-width:720px">
+<p class="lbl" style="color:var(--g)">Only in Rhavia</p>
+<h2 id="einzig" class="h2">What other apps do not have</h2>
+</div>
+<div class="ath">
+<div style="position:relative">
+<h3 class="bc" style="margin:0 0 16px;font-size:clamp(36px,4.4vw,52px);line-height:1">A new athlete card every month</h3>
+<p class="txt">Rhavia turns your training into a card. Six values make your tier, from Start through Bronze, Silver, Gold and Diamond up to Legend. Plus one of 11 types, from Powerhouse to Swimmer.</p>
+</div>
+<div class="fan" id="fan" role="img" aria-label="Four monthly cards: Powerhouse Legend with 92, Powerhouse Diamond with 84, Runner Diamond with 81, Swimmer Gold with 58">
+<div class="ac c1" style="--t:translate(-150px,40px) rotate(-22deg)"></div>
+<div class="ac c2" style="--t:translate(-78px,12px) rotate(-11deg)"></div>
+<div class="ac c3" style="--t:translate(78px,12px) rotate(11deg)"></div>
+<div class="ac leg" id="leg"><div class="sh"></div></div>
+</div>
+</div>
+<div class="figs">
+<figure><img src="../img/v2_6.webp" alt="The setting for training limits and the pregnancy page" loading="lazy"><figcaption><b>Adapts to you</b><span>Knee, shoulder, wheelchair or pregnancy: Rhavia adjusts the exercises to it.</span></figcaption></figure>
+<figure><img src="../img/v2_8.webp" alt="Murph and the list of Rhavia Trials" loading="lazy"><figcaption><b>Rhavia Trials</b><span>Murph, Fran, the Cooper test and more, with medals and best times.</span></figcaption></figure>
+<figure><img src="../img/v2_5.webp" alt="Scanned product with nutrition values" loading="lazy"><figcaption><b>Scan the nutrition label</b><span>The Rhavia camera reads barcode and label right on your phone.</span></figcaption></figure>
+</div>
+</section>
+
+<section id="premium" class="sec" aria-labelledby="prem">
+<div style="max-width:720px">
+<p class="lbl" style="color:var(--g)">Premium</p>
+<h2 id="prem" class="h2">Rhavia itself stays free</h2>
+<p class="txt" style="margin-top:12px">Training, your own plans, the diary and the beginner programs cost nothing. Premium thinks along with you.</p>
+</div>
+<div class="pcards">
+<div class="pc">
+<b style="font-size:22px">Free</b>
+<ul class="ul"><li>Log training, your own plans and workouts</li><li>Weight recommendation for every set</li><li>Food diary, barcode and camera</li><li>Rhavia Trials, trophies and athlete card</li><li>Beginner programs for every sport</li></ul>
+</div>
+<div class="pc pm">
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap"><b style="font-size:22px;color:var(--g)">Premium</b><span style="font-size:14px;color:var(--g)">14-day free trial</span></div>
+<ul class="ul"><li>All programs and skills</li><li>All insights and comparisons</li><li>Meal week plan and nutrition plans</li><li>Cooking mode and dish adjustment</li></ul>
+<div style="display:flex;flex-wrap:wrap;gap:24px;padding-top:8px;border-top:1px solid #2A3346">
+<div><b style="font-size:28px">€4.99</b><span style="font-size:14px;color:var(--mut)"> / month</span></div>
+<div><b style="font-size:28px">€34.99</b><span style="font-size:14px;color:var(--mut)"> / year</span></div>
+</div>
+<p style="margin:0;font-size:14px;color:var(--g)">Launch offer: €29.99 for the first year, until 31 March 2027.</p>
+</div>
+</div>
+</section>
+
+<section id="faq" class="sec faq" aria-labelledby="faqh">
+<h2 id="faqh" class="h2">Questions</h2>
+<details><summary>Do I need an account?</summary><p class="a">No. Rhavia keeps everything on your phone. You save a backup yourself as a file.</p></details>
+<details><summary>Can I bring my data from Strong or Hevy?</summary><p class="a">Yes. Export the CSV file from the other app and pick it in Settings › Data.</p></details>
+<details><summary>When is Rhavia coming to iPhone?</summary><p class="a">The iPhone version is in the works and follows the launch on Google Play.</p></details>
+<details><summary>Does Rhavia replace medical advice?</summary><p class="a">No. Rhavia gives hints on training and nutrition, but no medical advice.</p></details>
+<details><summary>How do I join the test?</summary><ol class="a" style="padding-left:20px"><li>Join the Google group: <a href="https://groups.google.com/g/rhavia-beta">rhavia-beta</a></li><li>Turn on the test: <a href="https://play.google.com/apps/testing/app.rhavia">test on Google Play</a></li><li>Install Rhavia: <a href="https://play.google.com/store/apps/details?id=app.rhavia">Rhavia on Google Play</a></li></ol><p class="a">Use the same Google account for all three steps.</p></details>
+</section>
+
+</main>
+
+<footer style="margin-top:96px;border-top:1px solid #1E2738">
+<div style="max-width:1180px;margin:0 auto;padding:32px 24px 48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<a href="./" style="text-decoration:none;color:#E8ECF2"><span class="wm" style="font-size:24px"><b>RHA</b>VIA</span></a>
+<span style="font-size:13px;color:#96A1B1">Illustrations and images were made with the help of AI.</span>
+</div>
+<nav aria-label="Legal" style="display:flex;flex-wrap:wrap;gap:24px;font-size:15px">
+<a href="mailto:rhavia.app@gmail.com" style="color:#C9D1DC">rhavia.app@gmail.com</a>
+<a href="../privacy.html#en" style="color:#C9D1DC">Privacy</a>
+<a href="../impressum.html#en" style="color:#C9D1DC">Imprint</a>
+</nav>
+</div>
+</footer>
+
+<script>
+(function(){
+var R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var hero=document.querySelector('.hero');
+requestAnimationFrame(function(){hero.classList.add('go')});
+// Kopf: Menü am Handy, aktiver Bereich
+var hd=document.querySelector('header.top'),mb=hd.querySelector('.mb'),nav=document.getElementById('nav');
+mb.addEventListener('click',function(){var o=mb.getAttribute('aria-expanded')!=='true';mb.setAttribute('aria-expanded',o);nav.classList.toggle('open',o)});
+nav.addEventListener('click',function(e){if(e.target.closest('a')){mb.setAttribute('aria-expanded','false');nav.classList.remove('open')}});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){mb.click();mb.focus()}});
+var links=[].slice.call(nav.querySelectorAll('.nl')),secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+function spy(){hd.classList.toggle('sc',scrollY>8);var y=scrollY+120,k=-1;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top+scrollY<=y)k=i});
+links.forEach(function(a,i){a.classList.toggle('on',i===k);if(i===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+addEventListener('scroll',spy,{passive:true});spy();
+// Das Handy bleibt stehen (breit) bzw. Reiter mit Wischen (schmal)
+var story=document.querySelector('.story'),st=story.querySelector('.st'),steps=[].slice.call(story.querySelectorAll('.step')),imgs=[].slice.call(story.querySelectorAll('.phone img')),dots=[].slice.call(story.querySelectorAll('.dots i')),tabs=[].slice.call(story.querySelectorAll('.tabs button')),tbar=story.querySelector('.tbar'),cur=-1;
+var narrow=matchMedia('(max-width:860px)');
+function show(i){if(i===cur)return;cur=i;steps.forEach(function(s,j){s.classList.toggle('on',j===i)});imgs.forEach(function(s,j){s.classList.toggle('on',j===i)});dots.forEach(function(s,j){s.classList.toggle('on',j<=i)});
+tabs.forEach(function(b,j){b.setAttribute('aria-selected',j===i)});tbar.style.transform='translateX(calc('+i+' * (100% + 4px)))';
+var c=steps[i].getAttribute('data-c');st.style.setProperty('--amb','rgba('+c+',.22)');st.style.setProperty('--dc','rgb('+c+')')}
+function onScroll(){if(narrow.matches)return;var r=story.getBoundingClientRect(),run=r.height-st.offsetHeight,p=Math.min(.999,Math.max(0,-r.top/run));show(Math.floor(p*3))}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);show(0);onScroll();
+var auto=null,stopped=false;
+function stopAuto(){stopped=true;clearInterval(auto)}
+function pick(i){stopAuto();if(narrow.matches){show(i);return}var run=story.offsetHeight-st.offsetHeight,top=story.getBoundingClientRect().top+scrollY;scrollTo({top:top+run*(i+.5)/3,behavior:R?'auto':'smooth'})}
+[].slice.call(story.querySelectorAll('.dots button')).forEach(function(b,i){b.addEventListener('click',function(){pick(i)})});
+tabs.forEach(function(b,i){b.addEventListener('click',function(){pick(i)})});
+var phone=story.querySelector('.phone'),x0=null;
+phone.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+phone.addEventListener('touchend',function(e){if(x0==null||!narrow.matches)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){stopAuto();show((cur+(dx<0?1:2))%3)}});
+if(!R){new IntersectionObserver(function(es){es.forEach(function(e){clearInterval(auto);if(e.isIntersecting&&narrow.matches&&!stopped)auto=setInterval(function(){show((cur+1)%3)},5000)})},{threshold:.5}).observe(st)}
+// Athletenkarten
+var fan=document.getElementById('fan'),leg=document.getElementById('leg'),cards=[].slice.call(fan.querySelectorAll('.ac:not(.leg)'));
+cards.forEach(function(c){c.style.transform=c.style.getPropertyValue('--t')});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){fan.classList.add('open');io.disconnect()}})},{threshold:.35});io.observe(fan);
+if(!R){
+function tilt(x,y){leg.style.transform='rotateY('+((x-.5)*24)+'deg) rotateX('+((.5-y)*20)+'deg)';leg.style.setProperty('--mx',x*100+'%');leg.style.setProperty('--my',y*100+'%')}
+var box=fan.parentNode;
+box.addEventListener('pointermove',function(e){var r=leg.getBoundingClientRect();tilt(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height)))});
+box.addEventListener('pointerleave',function(){tilt(.5,.5)});
+addEventListener('deviceorientation',function(e){if(e.gamma==null)return;tilt(.5+Math.max(-30,Math.min(30,e.gamma))/60,.5+Math.max(-30,Math.min(30,e.beta-40))/60)});
+}
+})();
+</script>
+<script>document.querySelectorAll(".lsw a").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("rh-lang",a.getAttribute("data-l"))}catch(e){}})})</script>
+</div>
+</body>
+</html>
