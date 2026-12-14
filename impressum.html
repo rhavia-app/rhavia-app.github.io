@@ -1,23 +1,77 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="nojs">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rhavia · Impressum / Imprint</title>
+<meta name="description" content="Impressum der App Rhavia.">
+<meta name="theme-color" content="#0B1120">
+<link rel="icon" href="img/icon.png">
+<meta property="og:title" content="Rhavia · Impressum / Imprint">
+<meta property="og:description" content="Impressum der App Rhavia.">
+<meta property="og:image" content="img/hex.webp">
 <style>
-  :root{color-scheme:dark}
-  body{margin:0;padding:20px 16px 40px;background:#0E1116;color:#E8ECF2;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-  main{max-width:680px;margin:0 auto}
-  h1{font-size:26px;margin:0 0 4px}
-  h2{font-size:19px;margin:28px 0 6px;color:#7097FF}
-  p,li{color:#C9D1DC}
-  .muted{color:#96A1B1;font-size:14px}
-  hr{border:0;border-top:1px solid #29303B;margin:32px 0}
-  a{color:#3CC8D8}
-  .brand{font-size:30px;font-weight:800;letter-spacing:.06em;margin:8px 0 2px}.brand b{color:#7097FF}
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:800;font-display:swap;src:url(fonts/barlow-condensed-latin-800-normal.woff2) format('woff2')}
+:root{color-scheme:dark}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0B1120;font-family:Inter,system-ui,sans-serif;color:#E8ECF2}
+a{color:#3CC8D8}a:hover{color:#9EEAF3}
+a:focus-visible,summary:focus-visible{outline:2px solid #7097FF;outline-offset:3px;border-radius:6px}
+.bg{background:radial-gradient(1200px 700px at 15% 0%,rgba(112,151,255,.18),transparent 60%),radial-gradient(900px 600px at 90% 30%,rgba(185,226,90,.08),transparent 60%),#0B1120;min-height:100vh}
+.wm{font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:.06em}.wm b{color:#7097FF;font-weight:800}
+.back{display:inline-flex;align-items:center;gap:8px;color:#C9D1DC;text-decoration:none;font-size:15px;border:1.5px solid #3A4458;border-radius:12px;padding:10px 16px;min-height:44px;box-sizing:border-box}
+.back:hover{color:#fff;border-color:#7097FF}
+.legal{max-width:760px;margin:0 auto;padding:24px 24px 0}
+.legal .card{background:#121826;border:1px solid #222C3E;border-radius:20px;padding:32px 28px}
+.legal h1{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(36px,6vw,48px);line-height:1;margin:0 0 8px}
+.legal h2{font-size:19px;margin:32px 0 8px;color:#7097FF}
+.legal h3{font-size:16px;margin:20px 0 6px}
+.legal p,.legal li{color:#C9D1DC;line-height:1.65;font-size:16px}
+.legal .muted{color:#96A1B1;font-size:14px}
+.legal hr{border:0;border-top:1px solid #29303B;margin:40px 0}
+.legal .lang{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 24px;font-size:15px}
+@media (max-width:520px){.legal .card{padding:24px 18px}}
+header.top{position:sticky;top:0;z-index:50;background:rgba(11,17,32,.72);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+header.top.sc{border-bottom-color:#1E2738;background:rgba(11,17,32,.88)}
+.hin{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;box-sizing:border-box}
+.nav{display:flex;align-items:center;gap:6px;font-size:15px}
+.nav .nl{color:#C9D1DC;text-decoration:none;padding:10px 12px;border-radius:10px;position:relative}
+.nav .nl:hover{color:#fff;background:rgba(255,255,255,.04)}
+.nav .nl.on{color:#fff}.nav .nl.on::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;background:#7097FF}
+.nav .cta{margin-left:10px;background:#7097FF;color:#0B1120;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:12px}
+.nav .cta:hover{background:#8eaeff;color:#0B1120}
+.mb{display:none;width:44px;height:44px;border:1.5px solid #3A4458;border-radius:12px;background:none;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
+.mb span{display:block;width:18px;height:2px;border-radius:2px;background:#E8ECF2;transition:transform .25s,opacity .2s}
+.mb[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.mb[aria-expanded=true] span:nth-child(2){opacity:0}
+.mb[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+[id]{scroll-margin-top:84px}
+@media (max-width:760px){
+ .mb{display:flex}
+ .nav{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:2px;padding:8px 16px 16px;background:#0B1120;border-bottom:1px solid #1E2738;box-shadow:0 20px 40px rgba(0,0,0,.5);transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+ .nav.open{transform:none;opacity:1;visibility:visible}
+ .nav .nl{padding:14px 12px;font-size:17px}.nav .nl.on::after{left:0;right:auto;top:14px;bottom:14px;width:3px;height:auto}
+ .nav .cta{margin:8px 0 0;text-align:center;padding:14px}
+}
+img.hexart{-webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent);mask-image:radial-gradient(closest-side,#000 82%,transparent)}
 </style>
 </head>
-<body><main>
+<body>
+<div class="bg">
+<header class="top"><div class="hin">
+<a href="index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#E8ECF2"><img src="img/icon.png" alt="" width="40" height="40" style="width:40px;height:40px;border-radius:10px"><span class="wm" style="font-size:28px"><b>RHA</b>VIA</span></a>
+<a class="back" href="index.html"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Zur Startseite</a>
+</div></header>
+<main class="legal"><div class="card">
+<p class="lang"><a href="#en">English version</a></p>
+
 <h1>Impressum</h1>
 <p class="muted">Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</p>
 <p>Kevin von Soosten<br>Eschenweg 4<br>29614 Soltau<br>Deutschland</p>
@@ -25,10 +79,26 @@
 <p>E-Mail: <a href="mailto:rhavia.app@gmail.com">rhavia.app@gmail.com</a></p>
 <h2>Verbraucherstreitbeilegung</h2>
 <p>Der Anbieter ist nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
-<p><a href="datenschutz.html">Datenschutzerklärung</a></p>
+<p><a href="privacy.html">Datenschutzerklärung</a></p>
 <hr>
-<h1>Imprint</h1>
+<h1 id="en">Imprint</h1>
 <p>Kevin von Soosten<br>Eschenweg 4<br>29614 Soltau<br>Germany</p>
 <p>E-mail: <a href="mailto:rhavia.app@gmail.com">rhavia.app@gmail.com</a></p>
-<p><a href="datenschutz.html">Privacy policy</a></p>
-</main></body></html>
+<p><a href="privacy.html">Privacy policy</a></p>
+</div></main>
+<footer style="margin-top:96px;border-top:1px solid #1E2738">
+<div style="max-width:1180px;margin:0 auto;padding:32px 24px 48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<a href="index.html" style="text-decoration:none;color:#E8ECF2"><span class="wm" style="font-size:24px"><b>RHA</b>VIA</span></a>
+<span style="font-size:13px;color:#96A1B1">Illustrationen und Bilder wurden mit Hilfe von KI erstellt.</span>
+</div>
+<nav aria-label="Rechtliches" style="display:flex;flex-wrap:wrap;gap:24px;font-size:15px">
+<a href="mailto:rhavia.app@gmail.com" style="color:#C9D1DC">rhavia.app@gmail.com</a>
+<a href="privacy.html" style="color:#C9D1DC">Datenschutz</a>
+<a href="impressum.html" style="color:#C9D1DC">Impressum</a>
+</nav>
+</div>
+</footer>
+</div>
+</body>
+</html>
