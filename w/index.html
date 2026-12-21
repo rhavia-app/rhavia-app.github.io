@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Workout für Rhavia</title>
+<meta name="theme-color" content="#0B1120">
+<link rel="icon" href="../img/icon.png">
+<style>
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:800;font-display:swap;src:url(../fonts/barlow-condensed-latin-800-normal.woff2) format('woff2')}
+:root{color-scheme:dark}
+body{margin:0;min-height:100vh;background:radial-gradient(900px 600px at 20% 0%,rgba(112,151,255,.2),transparent 60%),#0B1120;font-family:Inter,system-ui,sans-serif;color:#E8ECF2;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.card{width:100%;max-width:420px;background:#121826;border:1px solid #222C3E;border-radius:20px;padding:28px 24px;text-align:center;box-shadow:0 0 0 2px #000}
+.wm{font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:.06em;font-size:22px;margin:0 0 20px}.wm b{color:#7097FF}
+.from{color:#9AA6B8;font-size:15px;margin:0}
+h1{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(32px,9vw,44px);line-height:1;margin:6px 0 8px;text-transform:uppercase;overflow-wrap:anywhere}
+.line{color:#C9D1DC;margin:0 0 24px;font-size:15px}
+.go{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:#7097FF;color:#0B1120;font-weight:600;font-size:17px;text-decoration:none;box-shadow:0 0 0 2px #000}
+.go:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.get{margin:24px 0 0;color:#9AA6B8;font-size:14px}
+.badges{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:12px}
+.soon{color:#9AA6B8;font-size:14px;border:1px solid #3A4458;border-radius:10px;padding:8px 12px}
+.bad h1{font-size:28px;text-transform:none}
+</style>
+</head>
+<body>
+<main class="card" id="c">
+  <p class="wm"><b>RHA</b>VIA</p>
+  <p class="from" id="from"></p>
+  <h1 id="name">Workout</h1>
+  <p class="line" id="line"></p>
+  <a class="go" id="go" href="#">In Rhavia öffnen</a>
+  <p class="get" id="get">Noch kein Rhavia?</p>
+  <div class="badges">
+    <a id="play" href="https://play.google.com/store/apps/details?id=app.rhavia"><img id="playimg" src="../img/badge-google-play-de.svg" alt="Jetzt bei Google Play" width="176" height="52"></a>
+    <span class="soon" id="soon">Bald für iPhone</span>
+  </div>
+</main>
+<script>
+(function(){
+  var de = /^de\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '');
+  var T = de ? { open: 'In Rhavia öffnen', get: 'Noch kein Rhavia?', from: 'Von {f}', ex: '{n} Übungen', cd: '{n} Ausdauer-Teile', bad: 'Dieser Link enthält kein Workout.', soon: 'Bald für iPhone', play: 'Jetzt bei Google Play', title: 'Workout für Rhavia' }
+               : { open: 'Open in Rhavia', get: 'No Rhavia yet?', from: 'From {f}', ex: '{n} exercises', cd: '{n} cardio parts', bad: 'This link holds no workout.', soon: 'Coming soon for iPhone', play: 'Get it on Google Play', title: 'Workout for Rhavia' };
+  var $ = function (id) { return document.getElementById(id); };
+  document.documentElement.lang = de ? 'de' : 'en'; document.title = T.title;
+  $('go').textContent = T.open; $('get').textContent = T.get; $('soon').textContent = T.soon;
+  if (!de) { $('playimg').src = '../img/badge-google-play-en.svg'; $('playimg').alt = T.play; }
+  var p = (location.hash || '').replace(/^#/, ''), o = null;
+  try { if (/^[A-Za-z0-9_-]{8,}$/.test(p)) o = JSON.parse(decodeURIComponent(escape(atob(p.replace(/-/g, '+').replace(/_/g, '/'))))); } catch (e) { o = null; }
+  if (!o || o.v !== 1 || !Array.isArray(o.e)) { $('c').className = 'card bad'; $('name').textContent = T.bad; $('go').style.display = 'none'; return; }
+  $('name').textContent = String(o.n || 'Workout').slice(0, 60);
+  if (o.f) $('from').textContent = T.from.replace('{f}', String(o.f).slice(0, 16));
+  var bits = []; if (o.e.length) bits.push(T.ex.replace('{n}', o.e.length)); if (o.c && o.c.length) bits.push(T.cd.replace('{n}', o.c.length));
+  $('line').textContent = bits.join(' · ');
+  var ua = navigator.userAgent || '', play = 'https://play.google.com/store/apps/details?id=app.rhavia';
+  $('go').href = /Android/i.test(ua) ? 'intent://w/' + p + '#Intent;scheme=rhavia;package=app.rhavia;S.browser_fallback_url=' + encodeURIComponent(play) + ';end' : 'rhavia://w/' + p;
+})();
+</script>
+</body>
+</html>
